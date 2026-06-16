@@ -10,7 +10,6 @@ interface Property {
   name: string;
   location: string;
   type: string;
-  detail: string;
   image: string;
   /** Spans two columns on large screens for an editorial layout. */
   feature?: boolean;
@@ -18,35 +17,31 @@ interface Property {
 
 const properties: Property[] = [
   {
-    name: "Brookline Row",
-    location: "Lincoln Park, Chicago",
-    type: "Residential · 142 units",
-    detail: "Stabilized at 98% occupancy within nine months of takeover.",
+    name: "Brookline",
+    location: "Brooklyn, New York",
+    type: "Residential · 25 units",
     image:
       "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
     feature: true,
   },
   {
     name: "The Halsted",
-    location: "West Loop, Chicago",
+    location: "Downtown NYC, New York",
     type: "Mixed-use · 88 units",
-    detail: "Ground-floor retail fully leased.",
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Maple & Vine",
-    location: "Evanston, IL",
-    type: "Residential · 64 units",
-    detail: "Repositioned with a $2.1M capital program.",
+    location: "Jersey City, New Jersey",
+    type: "Residential · 12 units",
     image:
       "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80",
   },
   {
     name: "Dearborn Exchange",
-    location: "The Loop, Chicago",
-    type: "Commercial · 210,000 sq ft",
-    detail: "Class-A office with a 94% retention rate.",
+    location: "Crown Heights, New York",
+    type: "Commercial · 10,000 sq ft",
     image:
       "https://images.unsplash.com/photo-1554435493-93422e8220c8?auto=format&fit=crop&w=1200&q=80",
     feature: true,
@@ -55,7 +50,7 @@ const properties: Property[] = [
 
 export function Portfolio() {
   return (
-    <section id="portfolio" className="scroll-mt-24 bg-paper-200 py-24 lg:py-32">
+    <section id="portfolio" className="scroll-mt-18 bg-paper-200 py-24 lg:py-32">
       <Container>
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl">
@@ -81,6 +76,7 @@ export function Portfolio() {
                 ease: [0.22, 1, 0.36, 1],
                 delay: (i % 3) * 0.08,
               }}
+              whileHover="hover"
               className={cn(
                 "group relative overflow-hidden rounded-3xl bg-navy-900",
                 property.feature ? "lg:col-span-2" : "lg:col-span-1"
@@ -92,11 +88,13 @@ export function Portfolio() {
                   property.feature ? "aspect-[16/10]" : "aspect-[4/5]"
                 )}
               >
-                <img
+                <motion.img
                   src={property.image}
                   alt={`${property.name} — ${property.location}`}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                  variants={{ hover: { scale: 1.04 } }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/25 to-transparent" />
 
@@ -110,9 +108,6 @@ export function Portfolio() {
                   <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-paper/70">
                     <MapPin className="size-3.5 text-gold-400" />
                     {property.location}
-                  </p>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-paper/0 opacity-0 transition-all duration-500 group-hover:text-paper/75 group-hover:opacity-100">
-                    {property.detail}
                   </p>
                 </div>
               </div>

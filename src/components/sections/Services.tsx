@@ -53,7 +53,7 @@ const services: Service[] = [
 
 export function Services() {
   return (
-    <section id="services" className="scroll-mt-24 bg-paper py-24 lg:py-32">
+    <section id="services" className="scroll-mt-18 bg-[#f9f8f3] pb-24 pt-14 lg:pb-32 lg:pt-20">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1fr] lg:items-end">
           <div>
@@ -70,14 +70,20 @@ export function Services() {
         </div>
 
         <RevealGroup
-          className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-navy-100 bg-navy-100 sm:grid-cols-2"
+          className="mt-14 grid overflow-hidden rounded-3xl border border-navy-100 sm:grid-cols-2"
           stagger={0.1}
         >
-          {services.map((service) => (
+          {services.map((service, i) => (
             <motion.article
               key={service.title}
               variants={revealItem}
-              className="group relative flex flex-col bg-paper p-8 transition-colors duration-300 hover:bg-paper-200 lg:p-10"
+              className={cn(
+                "group relative flex flex-col border-navy-100 bg-[#f9f8f3] p-8 transition-colors duration-300 hover:bg-paper lg:p-10",
+                i !== 0 && "border-t",
+                "sm:border-t-0",
+                i >= 2 && "sm:border-t",
+                i % 2 === 1 && "sm:border-l"
+              )}
             >
               <div className="flex items-center justify-between">
                 <span

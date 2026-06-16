@@ -6,19 +6,31 @@ const columns = [
   {
     title: "Services",
     links: [
-      "Residential Management",
-      "Commercial & Mixed-Use",
-      "Investment Advisory",
-      "Asset Management",
+      { label: "Residential Management", href: "#services" },
+      { label: "Commercial & Mixed-Use", href: "#services" },
+      { label: "Investment Advisory", href: "#services" },
+      { label: "Asset Management", href: "#services" },
     ],
   },
   {
     title: "Company",
-    links: ["Our Approach", "Portfolio", "Process", "Careers"],
+    links: [
+      { label: "Services", href: "#services" },
+      { label: "Residents", href: "#residents" },
+      { label: "Portfolio", href: "#portfolio" },
+      { label: "Testimonials", href: "#testimonials" },
+      { label: "Contact", href: "#contact" },
+    ],
   },
   {
     title: "Resources",
-    links: ["Owner Login", "Resident Portal", "Maintenance Requests", "Contact"],
+    links: [
+      // Placeholder — wire up the real portal URL later.
+      { label: "Owner Login", href: "#owner-login" },
+      { label: "Resident Portal", href: "#residents" },
+      { label: "Maintenance Requests", href: "#residents" },
+      { label: "Contact", href: "#contact" },
+    ],
   },
 ];
 
@@ -58,12 +70,12 @@ export function Footer() {
               </h3>
               <ul className="mt-5 space-y-3">
                 {col.links.map((link) => (
-                  <li key={link}>
+                  <li key={link.label}>
                     <a
-                      href="#contact"
+                      href={link.href}
                       className="text-sm text-navy-600 transition-colors hover:text-navy-950"
                     >
-                      {link}
+                      {link.label}
                     </a>
                   </li>
                 ))}

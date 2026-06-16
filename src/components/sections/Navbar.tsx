@@ -64,7 +64,7 @@ export function Navbar() {
 
           <div className="hidden items-center gap-3 lg:flex">
             <Button asChild variant="ghost" size="sm">
-              <a href={`tel:+13125550148`}>Owner login</a>
+              <a href="#residents">Resident portal</a>
             </Button>
             <Button asChild variant="primary" size="sm">
               <a href="#contact">Request a consultation</a>
@@ -113,8 +113,8 @@ export function Navbar() {
                   </a>
                 </Button>
                 <Button asChild variant="outline" size="lg">
-                  <a href="#services" onClick={() => setOpen(false)}>
-                    Explore services
+                  <a href="#residents" onClick={() => setOpen(false)}>
+                    Resident portal
                   </a>
                 </Button>
               </div>

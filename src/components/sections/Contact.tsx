@@ -1,13 +1,29 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Mail, MapPin, Phone, Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowRight,
+  Mail,
+  MapPin,
+  Phone,
+  Check,
+  ChevronDown,
+} from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Button } from "@/components/ui/button";
 import { CONTACT } from "@/data/site";
+import { cn } from "@/lib/utils";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+const UNIT_OPTIONS = [
+  "1–10 units",
+  "11–50 units",
+  "51–200 units",
+  "200+ units",
+  "Commercial / mixed-use",
+];
 
 const details = [
   { icon: Phone, label: "Call", value: CONTACT.phone, href: "tel:+13125550148" },
@@ -31,7 +47,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 overflow-hidden bg-navy-950 py-24 text-paper lg:py-32"
+      className="relative scroll-mt-18 overflow-hidden bg-navy-950 py-24 text-paper lg:py-32"
     >
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-70" />
       <div
@@ -114,11 +130,11 @@ export function Contact() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
-                  <Field id="name" label="Full name" placeholder="Jane Mercer" required />
+                  <Field id="name" label="Full name" placeholder="Your name" required />
                   <Field
                     id="company"
                     label="Company"
-                    placeholder="Mercer Holdings"
+                    placeholder="Your company"
                   />
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -126,40 +142,24 @@ export function Contact() {
                     id="email"
                     label="Email"
                     type="email"
-                    placeholder="jane@example.com"
+                    placeholder="your.email@example.com"
                     required
                   />
                   <Field
                     id="phone"
                     label="Phone"
                     type="tel"
-                    placeholder="(312) 555-0123"
+                    placeholder="Your phone number"
                   />
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="units"
-                    className="mb-2 block text-sm font-medium text-paper/80"
-                  >
-                    Portfolio size
-                  </label>
-                  <select
-                    id="units"
-                    name="units"
-                    defaultValue=""
-                    className="h-12 w-full rounded-xl border border-white/12 bg-navy-900/60 px-4 text-paper outline-none transition-colors focus:border-gold-500/60"
-                  >
-                    <option value="" disabled>
-                      Select a range
-                    </option>
-                    <option className="text-navy-900">1–10 units</option>
-                    <option className="text-navy-900">11–50 units</option>
-                    <option className="text-navy-900">51–200 units</option>
-                    <option className="text-navy-900">200+ units</option>
-                    <option className="text-navy-900">Commercial / mixed-use</option>
-                  </select>
-                </div>
+                <SelectField
+                  id="units"
+                  name="units"
+                  label="Portfolio size"
+                  placeholder="Select a range"
+                  options={UNIT_OPTIONS}
+                />
 
                 <div>
                   <label
@@ -213,6 +213,130 @@ function Field({ id, label, ...props }: FieldProps) {
         className="h-12 w-full rounded-xl border border-white/12 bg-navy-900/60 px-4 text-paper placeholder:text-paper/35 outline-none transition-colors focus:border-gold-500/60"
         {...props}
       />
+    </div>
+  );
+}
+
+interface SelectFieldProps {
+  id: string;
+  name: string;
+  label: string;
+  placeholder: string;
+  options: string[];
+}
+
+/** Custom, fully-styleable dropdown (replaces the native <select>). */
+function SelectField({ id, name, label, placeholder, options }: SelectFieldProps) {
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState("");
+  const [active, setActive] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+
+  // Close when clicking outside.
+  useEffect(() => {
+    if (!open) return;
+    const onClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [open]);
+
+  const choose = (opt: string) => {
+    setValue(opt);
+    setOpen(false);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    switch (e.key) {
+      case "Escape":
+        setOpen(false);
+        break;
+      case "ArrowDown":
+        e.preventDefault();
+        if (!open) setOpen(true);
+        else setActive((a) => Math.min(a + 1, options.length - 1));
+        break;
+      case "ArrowUp":
+        e.preventDefault();
+        setActive((a) => Math.max(a - 1, 0));
+        break;
+      case "Enter":
+      case " ":
+        e.preventDefault();
+        if (open) choose(options[active]);
+        else setOpen(true);
+        break;
+    }
+  };
+
+  return (
+    <div ref={ref} className="relative">
+      <label
+        htmlFor={id}
+        className="mb-2 block text-sm font-medium text-paper/80"
+      >
+        {label}
+      </label>
+      <input type="hidden" name={name} value={value} />
+
+      <button
+        type="button"
+        id={id}
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        onKeyDown={onKeyDown}
+        className={cn(
+          "flex h-12 w-full items-center justify-between rounded-xl border bg-navy-900/60 px-4 text-left outline-none transition-colors",
+          open ? "border-gold-500/60" : "border-white/12 hover:border-white/25",
+          value ? "text-paper" : "text-paper/35"
+        )}
+      >
+        <span>{value || placeholder}</span>
+        <ChevronDown
+          className={cn(
+            "size-4 shrink-0 text-paper/50 transition-transform duration-300",
+            open && "rotate-180"
+          )}
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            role="listbox"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18, ease }}
+            className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-white/12 bg-navy-900 p-1.5 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.65)]"
+          >
+            {options.map((opt, i) => {
+              const selected = opt === value;
+              return (
+                <li key={opt}>
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={selected}
+                    onMouseEnter={() => setActive(i)}
+                    onClick={() => choose(opt)}
+                    className={cn(
+                      "flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-colors",
+                      i === active ? "bg-white/[0.06] text-paper" : "text-paper/75"
+                    )}
+                  >
+                    {opt}
+                    {selected && <Check className="size-4 text-gold-400" />}
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

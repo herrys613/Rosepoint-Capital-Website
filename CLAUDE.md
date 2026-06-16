@@ -50,7 +50,7 @@ src/
 ```
 
 Page section order (in `App.tsx`):
-`Navbar → Hero → Services → Approach → Portfolio → Testimonials → Contact → Footer`
+`Navbar → Hero → Services → Residents → Portfolio → Testimonials → Contact → Footer`
 
 ## Conventions
 
@@ -70,7 +70,8 @@ Page section order (in `App.tsx`):
   shared easing curve is `[0.22, 1, 0.36, 1]`. All motion must respect
   `prefers-reduced-motion` (handled globally in `index.css`).
 - **Section pattern**: each section is a self-contained component with its own
-  `id` for anchor nav, a `scroll-mt-24` offset, an `<Eyebrow>` label, and local
+  `id` for anchor nav, a `scroll-mt-18` offset (matches the 72px navbar), an
+  `<Eyebrow>` label, and local
   data arrays at the top of the file.
 
 ## Accessibility

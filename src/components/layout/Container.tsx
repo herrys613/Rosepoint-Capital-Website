@@ -13,7 +13,7 @@ export function Container({
 }: ContainerProps) {
   return (
     <Comp
-      className={cn("mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12", className)}
+      className={cn("mx-auto w-full max-w-[88rem] px-6 sm:px-8 lg:px-12", className)}
       {...props}
     >
       {children}

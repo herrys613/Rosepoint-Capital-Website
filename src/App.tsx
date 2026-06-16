@@ -1,7 +1,7 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { Services } from "@/components/sections/Services";
-import { Approach } from "@/components/sections/Approach";
+import { Residents } from "@/components/sections/Residents";
 import { Portfolio } from "@/components/sections/Portfolio";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
@@ -14,7 +14,7 @@ export default function App() {
       <main>
         <Hero />
         <Services />
-        <Approach />
+        <Residents />
         <Portfolio />
         <Testimonials />
         <Contact />
