@@ -10,7 +10,7 @@ interface WordmarkProps {
 export function Wordmark({ className }: WordmarkProps) {
   return (
     <img
-      src="/logo.svg"
+      src={`${import.meta.env.BASE_URL}logo.svg`}
       alt="Rosepoint Capital"
       className={cn("h-9 w-auto shrink-0", className)}
     />
